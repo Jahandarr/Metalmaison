@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About – Metal Maison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #ffffff;
+      --muted: #cfcfcf;
+      --surface: #111216;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    /* Header (match projects.html) */
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand img { height: 40px; width: auto; display: block; }
+    .brand span { font-weight: 600; letter-spacing: .3px; }
+
+    .burger { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: transparent; color: var(--text); cursor: pointer; }
+    .burger:hover { background: rgba(255,255,255,.08); }
+    .burger svg { width: 22px; height: 22px; }
+
+    .nav { position: fixed; inset: 0 0 auto 0; height: 100%; background: rgba(0,0,0,.85); backdrop-filter: blur(6px); color: var(--text); display: none; }
+    .nav.open { display: block; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 18px 20px; }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; }
+    .nav a { color: var(--text); text-decoration: none; }
+    .nav-list { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+    .nav-list a { display: inline-block; padding: 10px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(255,255,255,.03); }
+
+    /* Content */
+    main { flex: 1; }
+
+    .content {
+      max-width: 800px;
+      margin: 28px auto 0;
+    }
+
+    .textbox {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--text);
+      padding: 18px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: clamp(18px, 3.2vw, 28px);
+      box-shadow: 0 10px 24px rgba(0,0,0,.35);
+    }
+
+    .content p {
+      margin: 14px 4px 0;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    /* Footer (mirrors index.html styles) */
+    .footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: rgba(255,255,255,.9);
+      background: rgba(255,255,255,.06);
+      border-radius: 999px;
+      transition: transform .12s ease, background .12s ease, color .12s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,.35);
+    }
+
+    .social a:hover {
+      background: rgba(255,255,255,.12);
+      transform: translateY(-1px);
+    }
+
+    .social svg { width: 22px; height: 22px; }
+  </style>
+  <meta name="description" content="About Metal Maison">
+  <link rel="icon" href="img/metalmaison-arm-ok-White-5cm.png">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex,nofollow">
+  
+</head>
+<body>
+  <div class="page">
+    <header class="header" aria-label="Site header">
+      <a class="brand" href="index.html">
+        <img src="img/metalmaison-arm-ok-White-5cm.png" alt="Metal Maison logo">
+      
+      </a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <nav id="site-nav" class="nav" aria-label="Main navigation">
+      <div class="nav-inner">
+        <div class="nav-row">
+          <a class="brand" href="index.html">
+            <img src="img/metalmaison-arm-ok-White-5cm.png" alt="Metal Maison logo small">
+            <span>Metal Maison</span>
+          </a>
+          <button class="burger" id="closeNav" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="aboutus.html">About us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <section class="content" aria-label="About">
+        <div class="textbox">About us</div>
+        <p>
+          Since 2018, Metal Maison has stood at the intersection of tradition and innovation—where over 90 years of accumulated expertise converge with cutting-edge knowledge to shape the future of bespoke design. We are not merely executors of spaces; we are creators of experiences that transcend function, transforming architecture and interiors into living narratives of identity and artistry.
+
+          Every project we undertake is approached as a singular masterpiece. From the meticulous refinement of the smallest details to the ambitious engineering of monumental installations, our philosophy rests on the belief that precision and bold aesthetics must coexist in harmony. This fusion is what allows us to push the boundaries of creativity and reimagine what a space can become.
+          
+          Our portfolio spans continents, reflecting a truly international presence. With a versatile mastery of materials and an uncompromising dedication to global quality standards, Metal Maison has become a trusted partner for world-class architects, visionary designers, and discerning brands. From luxury restaurants in the UAE to landmark cultural and commercial projects across Europe, our name has become synonymous with innovation, authenticity, and grandeur.
+          
+          At the core of our vision lies a conviction: every space holds the potential to bear a signature. A signature that does not fade with trends or time, but endures—illuminating the environment with value, meaning, and timeless distinction.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer" aria-label="Social links">
+      <nav class="social" aria-label="Follow us">
+        <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="https://linkedin.com/company/yourcompany" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 17V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="8" cy="7" r="1.25" fill="currentColor"/>
+            <path d="M12 17V12.8c0-1.546 1.254-2.8 2.8-2.8v0c1.546 0 2.8 1.254 2.8 2.8V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    const burger = document.getElementById('burger');
+    const closeNav = document.getElementById('closeNav');
+    const nav = document.getElementById('site-nav');
+
+    function openNav() { nav.classList.add('open'); burger.setAttribute('aria-expanded', 'true'); }
+    function hideNav() { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+
+    burger.addEventListener('click', openNav);
+    closeNav.addEventListener('click', hideNav);
+    nav.addEventListener('click', (e) => { if (e.target === nav) hideNav(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideNav(); });
+  </script>
+</body>
+</html>
+
+
+
+
